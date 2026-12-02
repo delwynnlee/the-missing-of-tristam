@@ -74,3 +74,4 @@ Every requirement carries one of four tags (D-08). **Established** is project ca
 | --- | --- |
 | 2026-12-02 | First version of the execution series (00–11). |
 | 2026-12-02 | D-02 requires a verified GitHub Pages link for every playable iteration, starting with the M0 test room. |
+| 2026-12-02 | Owner selected the TypeScript and Canvas 2D concept as the visual target for D-03 and art production. |

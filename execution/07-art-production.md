@@ -21,6 +21,10 @@ Marks of wear sit where bodies touch. A standing elbow keeps the slate shiny. Sh
 | Greasy crescent | The rim of a jar | `oil_cellar` | [AD: road table] |
 | Two wipe marks on the slate | Ansel standing, Berta seated | `ogdens`, after S5 | [AD: intro] [FR§5] |
 
+### Canvas 2D art target
+
+Use the TypeScript and Canvas 2D treatment of the chapel comparison as the production target. At normal play distance, build stone, cloth and wood from readable clusters of pixels. Paint a room’s floor, walls, props and light separately so the bandage can stir or the lift can rise while the rest of the frame holds still. Start M0 with the five greybox swatches. The first room tests depth and silhouette before production painting begins after the reader gate.
+
 ### Projection, scale and files
 - 2:1 dimetric, fixed camera, no rotation. Floor tiles 64×32 at 1×; art authored at 2× (128×64) so held beats can push in (D-06).
 - A standing adult is about 88 px tall at 1× *(default; M1 proposes, M5 locks)*.

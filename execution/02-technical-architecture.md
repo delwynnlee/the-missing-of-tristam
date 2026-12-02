@@ -20,7 +20,7 @@ Governs M0 to M4. Decisions D-02, D-03, D-04, D-12 and D-14 in [00](00-decisions
 | --- | --- | --- |
 | Language | TypeScript, `strict` | Shared types between simulation and content give compile-time checks on scene data. |
 | Build and dev server | Vite | Static output for GitHub Pages. |
-| Rendering | Canvas 2D, own code | Behind a `Renderer` interface. PixiJS is the fallback (D-03). |
+| Rendering | Custom Canvas 2D in strict TypeScript | The renderer projects simulation tiles, sorts sprites and paints light layers. See D-03 for the conditions to revisit this decision. |
 | Audio | Web Audio API, own code | Behind a `Mixer` interface. |
 | Logic tests | Vitest | Runs the simulation headless. |
 | Playthroughs and audits | Playwright (Chromium) | Drives the game through test hooks; captures frames. |
