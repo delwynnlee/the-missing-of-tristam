@@ -44,7 +44,8 @@ Readers rotate between rounds. A person or an agent who has read the script for 
 2. Tick what is done in the pull request's exit checklist.
 3. If behavior now differs from a document, change the document in the same pull request, add a line to the change log, and update the decision or question it touches.
 4. For every playable iteration, deploy and verify the hosted build using the [owner playtest check](09-verification-and-playtest.md#owner-playtest-on-github-pages). Give the owner the clickable Pages URL in the handoff message as well as the pull request.
-5. Leave a handoff note in the pull request:
+5. Write the milestone’s player-facing [release notes](../RELEASE_NOTES.md). Record what shipped, one spoiler-free thing to try, known limitations and the checks that passed. Include the verified revision-specific Pages link and commit. Mark the entry released once the build is live, and link it in the owner handoff.
+6. Leave a handoff note in the pull request:
 
 ```text
 Milestone and branch:
