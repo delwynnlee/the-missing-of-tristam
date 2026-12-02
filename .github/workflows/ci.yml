@@ -1,0 +1,106 @@
+name: Build and playtest
+
+on:
+  push:
+    branches-ignore:
+      - gh-pages
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.target.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run lint:content
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm run build
+      - name: Save browser results and coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification
+          path: |
+            playwright-report/
+            test-results/
+            coverage/
+          if-no-files-found: ignore
+      - name: Select playtest revisions
+        id: target
+        if: github.event_name != 'pull_request'
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == branch ]] && [[ "$GITHUB_REF_NAME" == main || "$GITHUB_REF_NAME" =~ ^m[0-9]+-.+$ ]]; then
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Save tested build
+        if: steps.target.outputs.publish == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playable-build
+          path: dist/
+          if-no-files-found: error
+
+  stage:
+    needs: verify
+    if: github.event_name != 'pull_request' && needs.verify.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: playable-build
+          path: ${{ runner.temp }}/playtest-build
+      - name: Preserve this revision and update the main build
+        run: bash .github/scripts/stage-pages.sh
+
+  deploy:
+    needs: stage
+    runs-on: ubuntu-latest
+    concurrency:
+      group: tristram-pages-deployment
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      # Read the latest staged site after entering the deployment queue.
+      # If a pending deployment is superseded, its revision is included here.
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+          persist-credentials: false
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy game to GitHub Pages
+        id: pages
+        uses: actions/deploy-pages@v4
+      - name: Record the owner playtest link
+        env:
+          PAGE_URL: ${{ steps.pages.outputs.page_url }}
+        run: |
+          echo "[Playtest \`$GITHUB_SHA\`](${PAGE_URL%/}/playtest/$GITHUB_SHA/)" >> "$GITHUB_STEP_SUMMARY"
