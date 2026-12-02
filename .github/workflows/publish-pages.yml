@@ -69,12 +69,36 @@ jobs:
           test -s "site/playtest/$REVISION/index.html"
           # Pages' archiver follows links. Only publish files inside the archive.
           test -z "$(find site -path site/.git -prune -o -type l -print -quit)"
-      - uses: actions/upload-pages-artifact@v3
+      - id: archive
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - name: Publish the complete site
         id: pages
-        uses: actions/deploy-pages@v4
+        uses: actions/github-script@v8
+        env:
+          ARCHIVE_ID: ${{ steps.archive.outputs.artifact_id }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { data } = await github.request('POST /repos/{owner}/{repo}/pages/deployments', {
+              owner, repo, artifact_id: Number(process.env.ARCHIVE_ID),
+              pages_build_version: context.sha, oidc_token: await core.getIDToken()
+            });
+            for (let attempt = 0; attempt < 120; attempt++) {
+              const { data: deployment } = await github.request('GET /repos/{owner}/{repo}/pages/deployments/{id}', {
+                owner, repo, id: data.id
+              });
+              if (deployment.status === 'succeed') {
+                core.setOutput('page_url', data.page_url);
+                return;
+              }
+              if (['deployment_failed', 'deployment_content_failed', 'deployment_cancelled'].includes(deployment.status)) {
+                throw new Error('Pages deployment: ' + deployment.status);
+              }
+              await new Promise(resolve => setTimeout(resolve, 5000));
+            }
+            throw new Error('Timed out waiting for Pages deployment');
       - name: Record the owner playtest link
         env:
           PAGE_URL: ${{ steps.pages.outputs.page_url }}
