@@ -226,7 +226,7 @@ Release builds strip the hooks.
 It reports the TEMP count and every line whose text duplicates another line's (a guard against two copies of the script drifting apart).
 
 ### Build, CI and deploy
-On every push and pull request: install, typecheck, lint, unit tests, content lint, Playwright walkthroughs with audio muted, build. On `main`, deploy to Pages. Playwright reports, frame captures and the coverage report are kept as workflow artifacts.
+On every push and pull request: install, typecheck, lint, unit tests, content lint, Playwright walkthroughs with audio muted, build. After checks pass, publish the tested static build to GitHub Pages. Serve `main` at the project root. Publish playable milestone-branch revisions before merge under `playtest/<commit-sha>/` on the same site. Configure Vite’s asset base for the deployed directory so scripts, sprites and audio load from the project path. Preserve the live root and other active playtest links when publishing a revision. Playwright reports, frame captures and the coverage report are kept as workflow artifacts.
 
 ### Budgets
 - 60 fps at the logical 960×540 frame on a recent laptop with integrated graphics.

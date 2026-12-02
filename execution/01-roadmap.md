@@ -34,7 +34,7 @@ Art and sound pre-production can start once M1 has captured the greybox frames. 
 **Goal.** A repository where every later milestone can prove it works.
 
 **Build**
-- Vite and strict TypeScript, lint and format, Vitest, Playwright, and a GitHub Actions pipeline: typecheck, lint, unit tests, content lint, scripted playthroughs, build, deploy to Pages from `main`.
+- Vite and strict TypeScript, lint and format, Vitest, Playwright, and a GitHub Actions pipeline: typecheck, lint, unit tests, content lint, scripted playthroughs, build, deploy the main build and playable milestone iterations to Pages per [02](02-technical-architecture.md#build-ci-and-deploy).
 - The simulation shell: a fixed 60 Hz step, a command queue, an event log, a seeded random generator, and a versioned ledger container ([02](02-technical-architecture.md)).
 - The presentation shell: one greybox test room drawn in the fixed projection, click-to-move, depth sorting of a pillar and the carrier.
 - A debug overlay with a state inspector, a grayscale toggle, a speaker-name toggle and a sound log.

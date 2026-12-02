@@ -15,7 +15,7 @@ Source shorthand such as `[FR§4]` is defined in the [index](README.md#source-sh
 **Reopen if** the designers accept a second rescue before the slice reaches M5.
 
 #### D-02 · Desktop browser first
-**Decision.** Ship a static web build on GitHub Pages, played with mouse and keyboard at 16:9. Touch and controller support come after the slice.
+**Decision.** Ship a static web build on GitHub Pages, played with mouse and keyboard at 16:9. Starting with the M0 test room, deploy every playable iteration to GitHub Pages for the owner to playtest, including milestone-branch builds before merge and fixes after feedback. Each handoff includes a verified link to the exact revision. Touch and controller support come after the slice.
 **Why.** A link anyone can open makes fresh-reader playtests cheap (D-05). Fixed-camera click-to-move suits a mouse, as it did in *Diablo I*.
 **Reopen if** the target becomes a native mobile or console release, or readers can't be recruited online.
 
