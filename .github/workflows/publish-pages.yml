@@ -63,8 +63,12 @@ jobs:
           ref: refs/heads/gh-pages
           path: site
           persist-credentials: false
-      - name: Verify the requested playtest was staged
-        run: test -s "site/playtest/$REVISION/index.html"
+      - name: Verify the staged static files
+        run: |
+          set -euo pipefail
+          test -s "site/playtest/$REVISION/index.html"
+          # Pages' archiver follows links. Only publish files inside the archive.
+          test -z "$(find site -path site/.git -prune -o -type l -print -quit)"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
