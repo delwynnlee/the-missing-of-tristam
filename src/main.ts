@@ -36,6 +36,7 @@ let paused = false;
 let speakerAudio: AudioContext | undefined;
 let audioEnabled = false;
 let captionUntilTick = 0;
+let facesRight = false;
 let lastInspectorTick = -100;
 
 function updateInspector() {
@@ -213,8 +214,15 @@ function frame(now: number) {
     tick();
     elapsed -= stepMs;
   }
+  const next = sim.ledger.route[0];
+  if (next) {
+    const here = sim.ledger.tile;
+    const screenDirection = next.x - here.x - (next.y - here.y);
+    if (screenDirection !== 0) facesRight = screenDirection > 0;
+  }
   drawRoom(ctx, {
     carrier: sim.position,
+    facesRight,
     hover: paused ? null : hover,
     destination,
     grayscale: grayscale.checked,

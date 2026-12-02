@@ -243,7 +243,7 @@ function wall(c: Brush, left: boolean) {
   if (left) {
     doorway(c, 105);
     // A smoke-darkened oil sconce casts the only warm pool in the room.
-    glow(c, 177, -62, 58, "#e8a95149", "#c0874300");
+    glow(c, 177, -62, 58, "#ffaf497f", "#bb752c00");
     line(
       c,
       "#1e211c",
@@ -368,6 +368,30 @@ export function drawScenery(c: Brush) {
     [480, 432],
   ]);
   floor(c);
+  c.save();
+  c.beginPath();
+  c.moveTo(480, 159);
+  c.lineTo(736, 287);
+  c.lineTo(480, 415);
+  c.lineTo(224, 287);
+  c.closePath();
+  c.clip();
+  glow(c, 400, 209, 136, "#e5954c45", "#b3744300");
+  glow(c, 683, 299, 180, "#141c248c", "#18202600");
+  // Warm light escaping the sill breaks across joints in the stone.
+  polygon(c, "#e3c28374", [
+    [310, 245],
+    [318, 241],
+    [367, 256],
+    [351, 259],
+  ]);
+  polygon(c, "#caa57241", [
+    [352, 259],
+    [368, 257],
+    [411, 271],
+    [393, 270],
+  ]);
+  c.restore();
   wall(c, true);
   wall(c, false);
   // Reflected window light falls across the same paving on every visit.
