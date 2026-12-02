@@ -1,0 +1,82 @@
+name: Publish playtest to Pages
+
+on:
+  workflow_run:
+    workflows: [Build and playtest]
+    types: [completed]
+    branches:
+      - main
+      - "m[0-9]+-*"
+  workflow_dispatch:
+    inputs:
+      source_branch:
+        description: Main or milestone branch containing the staged build
+        type: string
+        required: true
+      revision:
+        description: Full commit SHA of the staged build
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    concurrency:
+      group: tristram-pages-deployment
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    env:
+      SOURCE_BRANCH: ${{ inputs.source_branch || github.event.workflow_run.head_branch }}
+      REVISION: ${{ inputs.revision || github.event.workflow_run.head_sha }}
+    steps:
+      - name: Check the requested revision and source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$SOURCE_BRANCH" == main || "$SOURCE_BRANCH" =~ ^m[0-9]+-[a-zA-Z0-9._-]+$ ]]
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$REVISION...$SOURCE_BRANCH" --jq '.status')
+            [[ "$status" == identical || "$status" == ahead ]]
+          fi
+
+      # Use the current complete archive after acquiring the deployment slot.
+      # It is static site data. No scripts from the staged site run in this job.
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/gh-pages
+          path: site
+          persist-credentials: false
+      - name: Verify the staged static files
+        run: |
+          set -euo pipefail
+          test -s "site/playtest/$REVISION/index.html"
+          # Pages' archiver follows links. Only publish files inside the archive.
+          test -z "$(find site -path site/.git -prune -o -type l -print -quit)"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publish the complete site
+        id: pages
+        uses: actions/deploy-pages@v4
+      - name: Record the owner playtest link
+        env:
+          PAGE_URL: ${{ steps.pages.outputs.page_url }}
+        run: |
+          echo "[Playtest \`$REVISION\`](${PAGE_URL%/}/playtest/$REVISION/)" >> "$GITHUB_STEP_SUMMARY"
