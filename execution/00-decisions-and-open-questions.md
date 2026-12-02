@@ -19,9 +19,9 @@ Source shorthand such as `[FR§4]` is defined in the [index](README.md#source-sh
 **Why.** A link anyone can open makes fresh-reader playtests cheap (D-05). Fixed-camera click-to-move suits a mouse, as it did in *Diablo I*.
 **Reopen if** the target becomes a native mobile or console release, or readers can't be recruited online.
 
-#### D-03 · TypeScript and Vite, no game framework
-**Decision.** TypeScript in strict mode, built with Vite. A small Canvas 2D renderer and a Web Audio mixer, each behind an interface. Vitest for logic. Playwright for scripted playthroughs and screenshot audits.
-**Why.** The slice has about fifteen small spaces, six speaking characters and two hostile presences. Its hard parts are state and sound, not rendering throughput. A framework adds version churn without solving either. The renderer interface keeps a later move to PixiJS cheap.
+#### D-03 · TypeScript and Canvas 2D
+**Decision.** Use strict TypeScript for the simulation and a custom HTML Canvas 2D renderer for the game. Vite produces the static Pages build. Draw rooms in fixed isometric layers, with depth-sorted character sprites and authored lighting. Web Audio and captions consume the same simulation events. Use Vitest for logic and Playwright for browser walkthroughs and screenshots.
+**Why.** The small fixed-camera rooms let the artist place a readable clue down to the pixel. A strip of linen can move on the latch while the rest of the chapel stays still. The browser build can deliver each iteration directly to the owner through GitHub Pages.
 **Reopen if** the six key frames in [07](07-art-production.md) can't hold 60 fps on the reference laptop in Canvas 2D, or the art team needs an editor-driven tilemap workflow. Evaluate Tiled with PixiJS or Phaser at that point.
 
 #### D-04 · The simulation decides what can be perceived
