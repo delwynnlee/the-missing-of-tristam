@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121310" />
+    <title>The Missing of Tristram · Foundations</title>
+    <script type="module" crossorigin src="./assets/index-D3TIbh7I.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CMgvtWwx.css">
+  </head>
+  <body>
+    <main class="playtest">
+      <header class="masthead">
+        <div>
+          <p class="edition">M0 <span> / </span> Foundations playtest</p>
+          <h1>The Missing of Tristram</h1>
+        </div>
+        <button id="inspect" aria-expanded="false" aria-controls="inspector">
+          Inspector
+        </button>
+      </header>
+      <div class="stage">
+        <canvas
+          id="room"
+          width="960"
+          height="540"
+          tabindex="0"
+          aria-label="Cathedral test room. Click a floor tile to walk, or use the arrow keys. Escape pauses the game."
+        >
+          The cathedral test room requires a browser with Canvas 2D support.
+        </canvas>
+        <p id="caption" class="caption" hidden></p>
+        <section
+          id="inspector"
+          class="inspector"
+          aria-label="Room inspector"
+          hidden
+        >
+          <div class="panel-title">
+            <h2>Room inspector</h2>
+            <button id="close-inspector" aria-label="Close inspector">×</button>
+          </div>
+          <div class="checks">
+            <label><input id="gray" type="checkbox" /> Grayscale</label>
+            <label
+              ><input id="speaker" type="checkbox" checked /> Speaker
+              names</label
+            >
+          </div>
+          <h3>State ledger</h3>
+          <pre id="ledger"></pre>
+          <h3>Sound log</h3>
+          <ol id="sound-log"></ol>
+        </section>
+        <div id="pause-screen" class="pause-screen" hidden>
+          <button id="resume">Resume playtest</button>
+        </div>
+      </div>
+      <footer>
+        <p class="location">Cathedral test room</p>
+        <p class="hint">Click a floor tile to walk.</p>
+        <div class="controls">
+          <button id="mute" aria-pressed="false" title="Toggle footstep audio">
+            Sound off
+          </button>
+          <button id="pause" aria-pressed="false">Pause</button>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
