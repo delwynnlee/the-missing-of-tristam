@@ -1,4 +1,4 @@
-// M1 placeholder. Durations follow execution/05, “Tunables”; synthesis follows
+// TEMP · M1 synthesized whistles. Durations follow execution/05, “Tunables”; synthesis follows
 // execution/08, “Placeholder synthesis”. The listener reuses the answer take.
 const SHORT_MS = 140;
 const LONG_MS = 520;
