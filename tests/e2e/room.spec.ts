@@ -35,7 +35,7 @@ function inspectFrame(page: Page, png: Buffer) {
 test("click a projected floor tile and read the destination in the ledger", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?room=test_room");
   const room = page.locator("canvas#room");
   await expect(room).toBeVisible();
   await expect.poll(() => readTile(page)).toEqual({ x: 2, y: 5 });
@@ -52,7 +52,7 @@ test("click a projected floor tile and read the destination in the ledger", asyn
 test("capture the room in grayscale at play size", async ({
   page,
 }, testInfo) => {
-  await page.goto("/");
+  await page.goto("/?room=test_room");
   const room = page.locator("canvas#room");
   const inspector = page.getByRole("button", {
     name: "Inspector",

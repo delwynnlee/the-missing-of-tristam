@@ -19,7 +19,7 @@ export function line(c: Brush, color: string, points: Point[], width = 1) {
   c.stroke();
 }
 
-function grains(seed: number) {
+export function grains(seed: number) {
   // Local repeatable surface texture; this never consumes the simulation's random stream.
   return () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -27,7 +27,7 @@ function grains(seed: number) {
   };
 }
 
-function glow(
+export function glow(
   c: Brush,
   x: number,
   y: number,
@@ -104,7 +104,7 @@ function floor(c: Brush) {
   );
 }
 
-function pointed(
+export function pointed(
   c: Brush,
   x: number,
   y: number,
@@ -124,7 +124,7 @@ function pointed(
   c.fill();
 }
 
-function doorway(c: Brush, x: number) {
+export function doorway(c: Brush, x: number) {
   pointed(c, x, 0, 67, 97, "#24231e");
   pointed(c, x, 0, 61, 92, "#817765");
   pointed(c, x, 0, 55, 87, "#3a3730");
@@ -161,7 +161,7 @@ function doorway(c: Brush, x: number) {
   ]);
 }
 
-function windowLight(c: Brush, x: number) {
+export function windowLight(c: Brush, x: number) {
   pointed(c, x, -38, 34, 68, "#746e60");
   pointed(c, x, -40, 29, 62, "#262c2b");
   pointed(c, x, -41, 23, 56, "#8a8b78");

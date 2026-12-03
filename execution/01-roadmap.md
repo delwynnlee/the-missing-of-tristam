@@ -60,11 +60,13 @@ Art and sound pre-production can start once M1 has captured the greybox frames. 
 - **The two-replies spike.** On the chapel landing: the carrier's call, a reply through the chapel door, and a copy from the stair mouth half a breath later, panned and captioned. Throwaway code is fine, but it goes through simulation events (D-04).
 
 **Exit**
-- [ ] A route walk visits every connection listed in [04].
-- [ ] Traversal tests: Berta can pass neither the squeeze nor the maintenance stair; the skeleton can't pass the squeeze.
-- [ ] Greybox screenshots of F1–F6 are saved to `review/frames/greybox/`.
+- [x] A route walk visits every connection listed in [04].
+- [x] Traversal tests: Berta can pass neither the squeeze nor the maintenance stair; the skeleton can't pass the squeeze.
+- [x] Greybox screenshots of F1–F6 are saved to `review/frames/greybox/`.
 - [ ] Two people who weren't told the setup can say which reply came from the door, on laptop speakers and on headphones.
-- [ ] A play-size proposal is written under Q-17.
+- [x] A play-size proposal is written under Q-17.
+
+The [M1 pull request](https://github.com/delwynnlee/the-missing-of-tristam/pull/4) tracks the two independent listening reports.
 
 **Risk.** The chapel landing may not fit the chapel door on the left, the stair mouth on the right, the lift sill and the screen gap in one view at play size [AD: Frame 3]. Solve it with layout in M1, not with camera movement later.
 

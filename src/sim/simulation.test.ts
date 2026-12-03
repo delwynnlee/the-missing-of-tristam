@@ -8,7 +8,7 @@ function advance(sim: Simulation, ticks: number) {
 
 describe("test-room simulation", () => {
   it("queues walking on a tick boundary, moves smoothly and emits one footfall per reached tile", () => {
-    const sim = new Simulation();
+    const sim = new Simulation(1, "test_room");
     const goal = { x: START.x + 1, y: START.y };
     sim.walkTo(goal);
     expect(sim.ledger.tick).toBe(0);
@@ -29,7 +29,7 @@ describe("test-room simulation", () => {
   });
 
   it("redirects mid-stride without snapping backward and ignores invalid clicks", () => {
-    const sim = new Simulation();
+    const sim = new Simulation(1, "test_room");
     sim.walkTo({ x: START.x + 2, y: START.y });
     advance(sim, TICKS_PER_TILE / 2);
     const middle = sim.position;
@@ -60,7 +60,7 @@ describe("test-room simulation", () => {
   });
 
   it("replays recorded commands, including same-tick and mid-stride redirects, to the identical ledger hash", () => {
-    const sim = new Simulation(1729);
+    const sim = new Simulation(1729, "test_room");
     sim.walkTo({ x: 1, y: 0 });
     sim.walkTo({ x: 7, y: 0 });
     advance(sim, 57);
@@ -69,13 +69,18 @@ describe("test-room simulation", () => {
     const recorded = JSON.parse(
       JSON.stringify(sim.commands),
     ) as typeof sim.commands;
-    const replay = Simulation.replay(sim.seed, recorded, sim.ledger.tick);
+    const replay = Simulation.replay(
+      sim.seed,
+      recorded,
+      sim.ledger.tick,
+      "test_room",
+    );
     expect(replay.hash()).toBe(sim.hash());
     expect(replay.ledger).toEqual(sim.ledger);
     expect(replay.events).toEqual(sim.events);
-    expect(Simulation.replay(2, recorded, sim.ledger.tick).hash()).not.toBe(
-      sim.hash(),
-    );
+    expect(
+      Simulation.replay(2, recorded, sim.ledger.tick, "test_room").hash(),
+    ).not.toBe(sim.hash());
     advance(sim, 140);
     advance(replay, 140);
     expect(replay.hash()).toBe(sim.hash());

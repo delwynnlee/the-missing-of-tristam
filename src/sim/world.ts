@@ -1,28 +1,26 @@
-export interface Tile {
-  readonly x: number;
-  readonly y: number;
-}
+import { SPACES, type SpaceId, type Tile } from "./route-data";
+export * from "./route-data";
 
-export const ROOM_SOURCE = "execution/01-roadmap.md";
-export const ROOM_WIDTH = 8;
-export const ROOM_HEIGHT = 8;
-export const PILLAR: Tile = { x: 4, y: 3 };
-export const START: Tile = { x: 2, y: 5 };
-
-export function isWalkable({ x, y }: Tile): boolean {
-  return (
-    Number.isInteger(x) &&
-    Number.isInteger(y) &&
-    x >= 0 &&
-    y >= 0 &&
-    x < ROOM_WIDTH &&
-    y < ROOM_HEIGHT &&
-    (x !== PILLAR.x || y !== PILLAR.y)
+export function isWalkable(
+  { x, y }: Tile,
+  space: SpaceId = "test_room",
+): boolean {
+  const map = SPACES[space];
+  if (
+    !Number.isInteger(x) ||
+    !Number.isInteger(y) ||
+    x < 0 ||
+    y < 0 ||
+    x >= map.width ||
+    y >= map.height
+  )
+    return false;
+  return !map.objects.some(
+    (item) =>
+      item.tile.x === x &&
+      item.tile.y === y &&
+      (item.approach.x !== x || item.approach.y !== y),
   );
-}
-
-function key(tile: Tile): number {
-  return tile.y * ROOM_WIDTH + tile.x;
 }
 
 const steps = [
@@ -37,8 +35,14 @@ const steps = [
 ] as const;
 
 /** The fixed neighbor order makes equal-length detours replay identically. */
-export function findRoute(start: Tile, goal: Tile): Tile[] {
-  if (!isWalkable(start) || !isWalkable(goal)) return [];
+export function findRoute(
+  start: Tile,
+  goal: Tile,
+  space: SpaceId = "test_room",
+): Tile[] {
+  const key = (tile: Tile) => tile.y * SPACES[space].width + tile.x;
+  const walkable = (tile: Tile) => isWalkable(tile, space);
+  if (!walkable(start) || !walkable(goal)) return [];
 
   const queue = [start];
   const cameFrom = new Map<number, Tile | null>([[key(start), null]]);
@@ -59,12 +63,12 @@ export function findRoute(start: Tile, goal: Tile): Tile[] {
 
     for (const [dx, dy] of steps) {
       const next = { x: tile.x + dx, y: tile.y + dy };
-      if (!isWalkable(next) || cameFrom.has(key(next))) continue;
+      if (!walkable(next) || cameFrom.has(key(next))) continue;
       if (
         dx !== 0 &&
         dy !== 0 &&
-        (!isWalkable({ x: next.x, y: tile.y }) ||
-          !isWalkable({ x: tile.x, y: next.y }))
+        (!walkable({ x: next.x, y: tile.y }) ||
+          !walkable({ x: tile.x, y: next.y }))
       )
         continue;
       cameFrom.set(key(next), tile);

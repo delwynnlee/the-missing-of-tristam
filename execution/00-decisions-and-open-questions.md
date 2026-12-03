@@ -120,5 +120,11 @@ The build proceeds on the default in each row. "Blocks" names the milestone that
 | Q-14 | Keep Pepin's practice beat from the biography as a town scene when he keeps the letter? | X-02. It would give the player a way to hear him rehearse before supper. | Not built. | Narrative | — |
 | Q-15 | How does Berta, splinted, reach the outer landing for the finale? | She calls the halt from there [ST: M3]. | Planned in [10](10-campaign-expansion.md). | Level design | M9 |
 | Q-16 | Does Berta's attempt at the screen always play? | [CR: Paper walkthroughs] says her injury "still changes how the player sees the screen" even when the cellar was explored first. | It plays the first time the party reaches the chapel landing. | Design | M4 |
-| Q-17 | Final play size and camera distance. | D-06. | 960×540, 64×32 tiles. | Art, build | M5 |
+| Q-17 | Final play size and camera distance. | D-06. | Keep the M1 play size through M4. See the proposal below. | Art, build | M5 |
 | Q-18 | Canon handling of the scroll (X-04, X-05). | The rubric scores *Diablo I* fit on sourced facts [WS: The review rubric]. | As in X-04 and X-05. | Editor | M7 |
+
+### Q-17 · M1 play-size proposal
+
+Use a 960×540 logical canvas and 64×32 floor tiles for the first rescue. Review the six [greybox frames](../review/frames/greybox/) at 960×540 CSS pixels on a laptop at browser zoom 100%. Keep the same camera axes on return visits. In portrait, fit the room’s floor and controls to the available width. The narrow rooms can shed empty margins without changing the viewing angle.
+
+F3 is the deciding view. The floor anchors for the chapel door and the stair mouth sit 288 logical pixels apart. A player standing on the landing can see both, with the lift sill and screen gap in the same frame. F2 and F4 give a second check: a healthy shoulder fits the opening that stops a straight splint. During reader sessions, record the displayed canvas size and any landmark the player had to hunt for. Revisit the layout if either sound source falls outside the player's attention at ordinary play distance. Art and build can lock the camera after the M5 reader round.

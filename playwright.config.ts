@@ -18,7 +18,7 @@ export default defineConfig({
   projects: [
     {
       name: "test-room",
-      testMatch: "room.spec.ts",
+      testMatch: ["room.spec.ts", "route.spec.ts", "frames.spec.ts"],
       use: { baseURL: testRoomUrl },
     },
     {
@@ -30,7 +30,7 @@ export default defineConfig({
   webServer: [
     {
       command:
-        "npm run dev -- --mode test --host 127.0.0.1 --port 4173 --strictPort",
+        "npm run build -- --mode test --outDir node_modules/.cache/tmot-test-site && npm run preview -- --outDir node_modules/.cache/tmot-test-site --host 127.0.0.1 --port 4173 --strictPort",
       url: testRoomUrl,
       reuseExistingServer: false,
     },
