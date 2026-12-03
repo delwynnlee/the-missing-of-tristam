@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121310" />
+    <title>The Missing of Tristram · Greybox route</title>
+    <script type="module" crossorigin src="./assets/index-BvL09iBA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cau20ayd.css">
+  </head>
+  <body>
+    <main class="playtest">
+      <header class="masthead">
+        <div>
+          <p class="edition">M1 <span> / </span> Greybox playtest</p>
+          <h1>The Missing of Tristram</h1>
+        </div>
+        <button id="inspect" aria-expanded="false" aria-controls="inspector">
+          Inspector
+        </button>
+      </header>
+      <div class="room-heading">
+        <h2 id="location">Town square</h2>
+        <span class="rule"></span><span id="level"></span>
+      </div>
+      <div class="stage">
+        <div class="viewport">
+          <canvas
+            id="room"
+            width="960"
+            height="540"
+            tabindex="0"
+            aria-label="Play area. Select objects and passages on the ground or use the controls below."
+          >
+            The playtest requires a browser with Canvas 2D support.
+          </canvas>
+        </div>
+        <span id="hover-label" hidden></span>
+        <p id="caption" class="caption" role="status" hidden></p>
+        <section
+          id="inspector"
+          class="inspector"
+          aria-label="Room inspector"
+          hidden
+        >
+          <div class="panel-title">
+            <h2>Room inspector</h2>
+            <button id="close-inspector" aria-label="Close inspector">×</button>
+          </div>
+          <div class="checks">
+            <label><input id="gray" type="checkbox" /> Grayscale</label>
+            <label
+              ><input id="speaker" type="checkbox" checked /> Speaker
+              names</label
+            >
+            <label
+              ><input id="captions" type="checkbox" checked /> Captions</label
+            >
+          </div>
+          <label class="field-label" for="frame-picker">Review frame</label>
+          <div class="frame-actions">
+            <select id="frame-picker" aria-label="Review frame"></select
+            ><button id="show-frame">Stage</button>
+          </div>
+          <button id="restart">Restart in town</button>
+          <h3>State ledger</h3>
+          <pre id="ledger"></pre>
+          <h3>Sound log</h3>
+          <ol id="sound-log"></ol>
+        </section>
+        <div id="pause-screen" class="pause-screen" hidden>
+          <button id="resume">Resume playtest</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="field-tools">
+          <button id="call">Whistle</button
+          ><button id="portal" hidden>Open scroll</button>
+        </div>
+        <p class="hint" id="instructions">Select a floor tile to walk.</p>
+        <div class="controls">
+          <button id="mute" aria-pressed="false">Sound off</button
+          ><button id="pause" aria-pressed="false">Pause</button>
+        </div>
+      </div>
+      <section
+        id="object-panel"
+        class="object-panel"
+        aria-label="Object actions"
+        hidden
+      >
+        <strong id="object-title"></strong>
+        <div id="verbs" class="choices"></div>
+        <button id="close-object" aria-label="Close object actions">×</button>
+      </section>
+      <details id="nearby" open>
+        <summary>Explore this space</summary>
+        <div class="nearby-grid">
+          <section>
+            <h3>Passages</h3>
+            <div id="exits" class="choices"></div>
+          </section>
+          <section>
+            <h3>Objects</h3>
+            <div id="objects" class="choices"></div>
+          </section>
+        </div>
+      </details>
+    </main>
+  </body>
+</html>
