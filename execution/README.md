@@ -3,7 +3,9 @@
 
 These documents turn the design packet into a plan for building the game. They don't change the story. They say what to build first, in what order, how to tell when each piece works, and which questions the build will put back to the designers.
 
-**Nothing is built yet.** The first target is a vertical slice: the prologue at Ogden's, the rescue of Ansel and Berta (*The Good Bandages*), supper, and the next morning. It is built in greybox first, so fresh readers can test the clues at the intended camera angle, as the continuity review asks [CR: Rubric after revision]. Final art and sound follow. The second and third movements are mapped in [10](10-campaign-expansion.md) and wait for their own design rounds.
+M0 established movement in a single room. M1 opens the route for a listening playtest. [Playtest releases](../RELEASE_NOTES.md)
+
+The first target is a vertical slice: the prologue at Ogden's, the rescue of Ansel and Berta (*The Good Bandages*), supper, and the next morning. It is built in greybox first, so fresh readers can test the clues at the intended camera angle, as the continuity review asks [CR: Rubric after revision]. Final art and sound follow. The second and third movements are mapped in [10](10-campaign-expansion.md) and wait for their own design rounds.
 
 ### Read in this order
 
@@ -75,3 +77,4 @@ Every requirement carries one of four tags (D-08). **Established** is project ca
 | 2026-12-02 | First version of the execution series (00–11). |
 | 2026-12-02 | D-02 requires a verified GitHub Pages link for every playable iteration, starting with the M0 test room. |
 | 2026-12-02 | Owner selected the TypeScript and Canvas 2D concept as the visual target for D-03 and art production. |
+| 2026-12-03 | M1 adds the playable greybox route, six staged views, a Q-17 play-size proposal and the two-player listening check. |

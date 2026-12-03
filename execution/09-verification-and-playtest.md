@@ -19,6 +19,10 @@ The design packet already has a way of judging its work: an author, a reader and
 
 For each playable handoff, wait for the Pages deployment for the tested commit to succeed. Open the deployed URL in a fresh browser session, enter the intended scene and try one changed interaction. For M0, load the test room and move the carrier. Check that the assets needed for that interaction load on the hosted page. If the check fails, fix and redeploy, or report the deployment blocker. Share the verified URL, short commit SHA, and one spoiler-free instruction for what to try.
 
+### M1 listening check
+
+Give two first-time players the same pinned playtest with `?playtest=landing` appended. Give one player laptop speakers and the other headphones. Send the game link alone so neither sees the frame notes or the expected answer. Use this prompt: “Turn sound on, whistle once, and tell me what you heard and where it came from.” Let each finish before asking what helped them place the sounds. Record their words, playback device, caption setting and build revision in the milestone pull request. If either player loses the source, record where they were looking before changing the mix or the layout.
+
 ### Walkthroughs
 Each walkthrough is a command script run through the test hooks ([02](02-technical-architecture.md#debug-overlay-and-test-hooks)). It asserts the ledger at the end, the invariants throughout ([03](03-world-state-ledger.md#invariants)), and the key events along the way. W1 to W7 come straight from the continuity review's paper walkthroughs [CR: Paper walkthroughs]. The rest cover branches the build exposed.
 
