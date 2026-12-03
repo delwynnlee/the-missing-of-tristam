@@ -87,6 +87,7 @@ let activeSpace: SpaceId | null = null;
 if (params.get("playtest") === "landing") {
   sim.stage("F3");
   nearby.open = false;
+  captions.checked = params.get("captions") !== "off";
 }
 
 function space() {

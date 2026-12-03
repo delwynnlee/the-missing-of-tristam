@@ -40,3 +40,22 @@ test("the public listening playtest can be opened directly and tried without tes
   );
   expect(await page.evaluate(() => "__tmot" in window)).toBe(false);
 });
+
+test("the unaided listening link runs both replies with source captions off", async ({
+  page,
+}) => {
+  await page.goto("/?playtest=landing&captions=off");
+  await expect(page.locator("#captions")).not.toBeChecked();
+  await expect(page.locator("#nearby")).not.toHaveAttribute("open");
+  await page.getByRole("button", { name: "Whistle", exact: true }).click();
+  await expect(page.locator("#mute")).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Inspector", exact: true }).click();
+  await expect(page.locator("#sound-log")).toContainText(
+    "Same whistle, from stair",
+  );
+  await expect(page.locator("#sound-log")).toContainText(
+    "Whistle through chapel door",
+  );
+  await expect(page.locator("#caption")).toBeHidden();
+  await expect(page.locator("#caption")).toHaveText("");
+});

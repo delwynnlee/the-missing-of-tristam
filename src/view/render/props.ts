@@ -106,7 +106,7 @@ function mug(c: Brush, x: number, y: number, marked: boolean) {
     c.fillRect(x + 4, y - 7, 2, 4);
   }
 }
-function table(c: Brush, letter: boolean) {
+function table(c: Brush, letter: boolean, chalk = false) {
   for (const dx of [-29, 6, 29])
     line(
       c,
@@ -131,9 +131,8 @@ function table(c: Brush, letter: boolean) {
     ]);
     oval(c, -13, -32, 3.5, 1.5, "#ac9574");
     oval(c, -13, -32, 2.5, 0.9, "#dfd0b1");
-    mug(c, -22, -32, false);
     mug(c, 18, -29, false);
-  } else mug(c, 0, -30, true);
+  } else mug(c, 0, -30, chalk);
 }
 function chain(c: Brush, x: number, y: number, len: number, sway: number) {
   for (let i = 0; i < len; i += 7) {
@@ -855,7 +854,7 @@ export function paintObject(
       table(c, true);
       return;
     case "mug_berta":
-      table(c, false);
+      table(c, false, stage === "F6");
       return;
     case "chair_fire":
       seat(c, 0, 0, true);
@@ -974,6 +973,14 @@ export function paintObject(
       return;
     case "cradle":
       shaftMouth(c, !!flags.cradleHere || stage === "F5");
+      if (flags.cradleHere && flags.chip) {
+        polygon(c, "#c0b59c", [
+          [6, -3],
+          [10, -4],
+          [12, -2],
+          [9, 0],
+        ]);
+      }
       return;
     case "basin":
       oval(c, 0, -2, 16, 6, "#3f443e");
